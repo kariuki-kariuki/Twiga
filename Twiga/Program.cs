@@ -1,81 +1,42 @@
-﻿// See https://aka.ms/new-console-template for more information
-using System.Diagnostics;
-using Humanizer;
-using System.IO;
+﻿Random dice = new Random();
 
-Console.WriteLine("Hello, World!");
+int roll1 = dice.Next(1, 7);
+int roll2 = dice.Next(1, 7);
+int roll3 = dice.Next(1, 7);
 
-static void HumanizeQuanties()
+int total = roll1 + roll2 + roll3;
+
+Console.WriteLine($"Dice roll: {roll1} + {roll2} + {roll3} = {total}");
+
+if ((roll1 == roll2) || (roll2 == roll3) || (roll1 == roll3))
 {
-    Console.WriteLine("case".ToQuantity(0));
-    Console.WriteLine("case".ToQuantity(1));
-    Console.WriteLine("case".ToQuantity(5));
-}
-
-static void HumanizeDates()
-{
-    Console.WriteLine(DateTime.UtcNow.AddHours(-24).Humanize());
-    Console.WriteLine(DateTime.UtcNow.AddHours(-2).Humanize());
-    Console.WriteLine(TimeSpan.FromDays(1).Humanize());
-    Console.WriteLine(TimeSpan.FromDays(16).Humanize());
-}
-
-Console.WriteLine("Quantities");
-HumanizeQuanties();
-
-Console.WriteLine("\nDate/Time Manupulation");
-HumanizeDates();
-
-int result = Fibonacci(5);
-Console.WriteLine(result);
-
-Debug.WriteLine($"Entering {nameof(Fibonacci)} medthod");
-static int Fibonacci(int n)
-{
-    Debug.WriteLine($"We are looking for the {n}th number");
-
-    int n1 = 0;
-    int n2 = 1;
-    int sum;
-
-    for (int i = 2; i <= n; i++)
+    if ((roll1 == roll2) && (roll2 == roll3))
     {
-        sum = n1 + n2;
-        n1 = n2;
-        n2 = sum;
+        Console.WriteLine("You rolled triples! +6 bonus to total!");
+        total += 6;
     }
-    Debug.Assert(n2 == 5, "The return value is not 5 and it should be");
-    return n == 0 ? n1 : n2;
+    else
+    {
+        Console.WriteLine("You rolled doubles! +2 bonus to total!");
+        total += 2;
+    }
+    Console.WriteLine($"Your total including the bonus: {total}");
 }
 
 
-static int IntergerDivide(int dividend, int divisor)
+if (total >= 16)
 {
-    Debug.Assert(divisor != 0, $"{nameof(divisor)} is 0 and will cause an exception.");
-    return dividend / divisor;
+    Console.WriteLine("You win a new car!");
 }
-
-IntergerDivide(10, 1);
-
-IEnumerable<string> listOfDirectories = Directory.EnumerateDirectories("C:\\Users\\emkay\\OneDrive\\Documents");
-
-foreach (var dir in listOfDirectories)
+else if (total >= 10)
 {
-    Console.WriteLine(dir);
+    Console.WriteLine("You win a new laptop!");
 }
-
-IEnumerable<string> files = Directory.EnumerateFiles("C:\\Users\\emkay\\OneDrive\\Documents");
-foreach (var file in files)
+else if (total == 7)
 {
-    Console.WriteLine(file);
+    Console.WriteLine("You win a trip for two!");
 }
-
-// Search all files with a .txt extension 
-
-IEnumerable<String> allFilesInAllFolders = Directory.EnumerateFiles("C:\\Users\\emkay\\OneDrive\\Documents", "*.txt", SearchOption.AllDirectories);
-
-foreach (var file in allFilesInAllFolders)
+else
 {
-    Console.WriteLine(file);
+    Console.WriteLine("You win a kitten!");
 }
-
