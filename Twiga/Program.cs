@@ -1,22 +1,22 @@
-﻿// Array basics in C#
-string[] fraudulentOrderIDs = ["A123", "B456", "C789"];
+﻿/*
+  The following code creates five random OrderIDs
+  to test the fraud detection process.  OrderIDs 
+  consist of a letter from A to E, and a three
+  digit number. Ex. A123.
+*/
+Random random = new();
+string[] orderIDs = new string[5];
 
-
-Console.WriteLine($"First: {fraudulentOrderIDs[0]}");
-Console.WriteLine($"Second: {fraudulentOrderIDs[1]}");
-Console.WriteLine($"Third: {fraudulentOrderIDs[2]}");
-
-fraudulentOrderIDs[0] = "F000";
-
-Console.WriteLine($"Reassign First: {fraudulentOrderIDs[0]}");
-
-Console.WriteLine($"There are {fraudulentOrderIDs.Length} fraudulent orders to process.");
-
-int[] inventory = [200, 450, 700, 175, 250];
-int sum = 0;
-foreach (int items in inventory)
+for (int i = 0; i < orderIDs.Length; i++)
 {
-    sum += items;
+    int prefixValue = random.Next(65, 70);
+    string prefix = Convert.ToChar(prefixValue).ToString();
+    string suffix = random.Next(1, 1000).ToString("000");
+
+    orderIDs[i] = prefix + suffix;
 }
 
-Console.WriteLine($"We have {sum} items in inventory.");
+foreach (var orderID in orderIDs)
+{
+    Console.WriteLine(orderID);
+}
