@@ -1,88 +1,34 @@
-﻿// Array basics in C#
-string[] fraudulentOrderIDs = ["A123", "B456", "C789"];
+﻿decimal price = 123.45m;
+int discount = 50;
+Console.WriteLine($"Price: {price:C} (Save {discount:C})");
 
+string customerName = "Ms. Barros";
 
-Console.WriteLine($"First: {fraudulentOrderIDs[0]}");
-Console.WriteLine($"Second: {fraudulentOrderIDs[1]}");
-Console.WriteLine($"Third: {fraudulentOrderIDs[2]}");
+string currentProduct = "Magic Yield";
+int currentShares = 2975000;
+decimal currentReturn = 0.1275m;
+decimal currentProfit = 55000000.0m;
 
-fraudulentOrderIDs[0] = "F000";
+string newProduct = "Glorious Future";
+decimal newReturn = 0.13125m;
+decimal newProfit = 63000000.0m;
 
-Console.WriteLine($"Reassign First: {fraudulentOrderIDs[0]}");
+Console.WriteLine($"Dear {customerName},");
+Console.WriteLine($"As a customer of our {currentProduct} offering we are excited to tell you about a new financial product that would dramatically increase your return.\n");
+Console.WriteLine($"Currently, you own {currentShares:N} shares at a return of {currentReturn:P}.\n");
+Console.WriteLine($"Our new product, {newProduct} offers a return of {newReturn:P}.  Given your current volume, your potential profit would be {newProfit:C}.\n");
 
-Console.WriteLine($"There are {fraudulentOrderIDs.Length} fraudulent orders to process.");
+Console.WriteLine("Here's a quick comparison:\n");
 
-int[] inventory = [200, 450, 700, 175, 250];
-int sum = 0;
-foreach (int items in inventory)
-{
-    sum += items;
-}
+string comparisonMessage = "";
 
-Console.WriteLine($"We have {sum} items in inventory.");
+comparisonMessage = currentProduct.PadRight(20);
+comparisonMessage += String.Format("{0:P}", currentReturn).PadRight(10);
+comparisonMessage += String.Format("{0:C}", currentProfit).PadRight(20);
 
-// Sorting arrays
-string[] pallets = ["B14", "A11", "B12", "A13"];
+comparisonMessage += "\n";
+comparisonMessage += newProduct.PadRight(20);
+comparisonMessage += String.Format("{0:P}", newReturn).PadRight(10);
+comparisonMessage += String.Format("{0:C}", newProfit).PadRight(20);
 
-Console.WriteLine("Sorted...");
-Array.Sort(pallets);
-
-foreach (var pallet in pallets)
-    Console.WriteLine($"-- {pallet}");
-
-// Revert Pallets
-
-Console.WriteLine("");
-Console.WriteLine("Reversed...");
-Array.Reverse(pallets);
-
-foreach (var pallet in pallets)
-    Console.WriteLine($"-- {pallet}");
-
-Console.WriteLine("");
-
-Array.Clear(pallets, 0, 2);
-Console.WriteLine($"Clearing 2 ... count: {pallets.Length}");
-
-foreach (var pallet in pallets)
-    Console.WriteLine($"-- {pallet}");
-
-Console.WriteLine("");
-Array.Resize(ref pallets, 6);
-Console.WriteLine($"Resizing 6 ... count: {pallets.Length}");
-
-pallets[4] = "C01";
-pallets[5] = "C02";
-
-foreach (var pallet in pallets)
-    Console.WriteLine($"-- {pallet}");
-
-// Split and join.
-string value = "abc123";
-char[] valueArray = value.ToCharArray();
-Array.Reverse(valueArray);
-// string result = new string(valueArray);
-string result = String.Join(",", valueArray);
-Console.WriteLine(result);
-
-string[] items2 = result.Split(',');
-foreach (string item in items2)
-{
-    Console.WriteLine(item);
-}
-
-string pangram = "The quick brown fox jumps over the lazy dog";
-
-string[] pangramArray = pangram.Split(' ');
-
-for (int i = 0; i < pangramArray.Length; i++)
-{
-    char[] wordArray = pangramArray[i].ToCharArray();
-    Console.WriteLine(wordArray);
-    Array.Reverse(wordArray);
-    pangramArray[i] = new string(wordArray);
-
-}
-
-string results = String.Join(" ", pangramArray);
-Console.WriteLine(results);
+Console.WriteLine(comparisonMessage);
